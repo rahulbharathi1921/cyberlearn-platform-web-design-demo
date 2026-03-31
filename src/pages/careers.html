@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | CyberLearn</title>
+    <meta name="description" content="Join the CyberLearn team. We're hiring talented individuals passionate about transforming education and shaping the future of learning.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .careers-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 100px;
+            text-align: center;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .benefit-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .benefit-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .jobs-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .job-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+        
+        .job-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateX(10px);
+        }
+        
+        .job-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .job-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            margin-right: 0.5rem;
+        }
+        
+        .job-tag.hot {
+            background: rgba(255, 0, 255, 0.1);
+            border-color: var(--accent-magenta);
+            color: var(--accent-magenta);
+        }
+        
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .culture-image {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        
+        .culture-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .culture-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .values-list {
+            list-style: none;
+        }
+        
+        .values-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        
+        .values-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            z-index: 0;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--accent-cyan);
+            margin: 0 auto 1rem;
+        }
+        
+        .process-step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 968px) {
+            .job-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">LOADING OPPORTUNITIES...</p>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+            <a href="../../index.html" class="logo">CYBER<span>LEARN</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="../../index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="courses.html">Courses</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="community.html">Community</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Toggle Theme">☀️</button>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="careers-hero">
+        <div class="hero-grid"></div>
+        <div class="container">
+            <div class="reveal-scale" style="position: relative; z-index: 2;">
+                <span class="section-tag" style="margin-bottom: 1.5rem; display: inline-block;">We're Hiring</span>
+                <h1 class="hero-title" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+                    Shape the <span class="text-gradient">Future</span> of Education
+                </h1>
+                <p class="hero-sub" style="font-size: 1.1rem; max-width: 700px; margin: 0 auto 2rem;">
+                    Join a team of passionate educators, engineers, and innovators building the next generation of learning experiences.
+                </p>
+                <div class="cta-group" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="document.getElementById('openings').scrollIntoView({behavior: 'smooth'})">View Open Positions</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('culture').scrollIntoView({behavior: 'smooth'})">Our Culture</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section-padding" style="background: var(--bg-dark-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Why Join Us</span>
+                <h2 class="section-title">Benefits & <span class="text-gradient">Perks</span></h2>
+                <p class="section-subtitle">We take care of our team so they can focus on changing the world.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card reveal stagger-1">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Competitive Salary</h3>
+                    <p>Top-of-market compensation with regular reviews and equity options for all full-time employees.</p>
+                </div>
+
+                <div class="benefit-card reveal stagger-2">
+                    <div class="benefit-icon">🏥</div>
+                    <h3>Health & Wellness</h3>
+                    <p>Comprehensive health, dental, and vision coverage. Mental health support and wellness stipends.</p>
+                </div>
+
+                <div class="benefit-card reveal stagger-3">
+                    <div class="benefit-icon">🏖️</div>
+                    <h3>Unlimited PTO</h3>
+                    <p>Take the time you need to recharge. We trust our team to manage their schedules responsibly.</p>
+                </div>
+
+                <div class="benefit-card reveal stagger-4">
+                    <div class="benefit-icon">🌴</div>
+                    <h3>Remote First</h3>
+                    <p>Work from anywhere in the world. We have team members across 15+ countries and time zones.</p>
+                </div>
+
+                <div class="benefit-card reveal stagger-5">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Learning Budget</h3>
+                    <p>$5,000 annual learning budget for courses, conferences, books, and professional development.</p>
+                </div>
+
+                <div class="benefit-card reveal stagger-6">
+                    <div class="benefit-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Support</h3>
+                    <p>16 weeks paid parental leave, fertility benefits, and flexible childcare support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Positions Section -->
+    <section class="section-padding" id="openings">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Current Openings</span>
+                <h2 class="section-title">Join Our <span class="text-gradient">Team</span></h2>
+                <p class="section-subtitle">Find your perfect role and help us democratize tech education.</p>
+            </div>
+
+            <div class="jobs-filter reveal">
+                <button class="filter-btn active" data-filter="all">All Departments</button>
+                <button class="filter-btn" data-filter="engineering">Engineering</button>
+                <button class="filter-btn" data-filter="education">Education</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="marketing">Marketing</button>
+            </div>
+
+            <div id="jobs-list">
+                <!-- Engineering Jobs -->
+                <div class="job-card reveal" data-category="engineering">
+                    <div class="job-info">
+                        <h3>Senior Full Stack Engineer</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag hot">Hot</span>
+                            <span class="job-tag">Engineering</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Full-time</span>
+                            <span>💰 $140k - $180k</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+
+                <div class="job-card reveal" data-category="engineering">
+                    <div class="job-info">
+                        <h3>AI/ML Infrastructure Engineer</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag">Engineering</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Full-time</span>
+                            <span>💰 $150k - $200k</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+
+                <div class="job-card reveal" data-category="engineering">
+                    <div class="job-info">
+                        <h3>DevOps Engineer</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag">Engineering</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Full-time</span>
+                            <span>💰 $120k - $160k</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+
+                <!-- Education Jobs -->
+                <div class="job-card reveal" data-category="education">
+                    <div class="job-info">
+                        <h3>Course Creator - Blockchain</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag hot">Hot</span>
+                            <span class="job-tag">Education</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Contract</span>
+                            <span>💰 $80 - $120/hr</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+
+                <div class="job-card reveal" data-category="education">
+                    <div class="job-info">
+                        <h3>Curriculum Designer</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag">Education</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Full-time</span>
+                            <span>💰 $90k - $130k</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+
+                <!-- Design Jobs -->
+                <div class="job-card reveal" data-category="design">
+                    <div class="job-info">
+                        <h3>Senior Product Designer</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag">Design</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Full-time</span>
+                            <span>💰 $120k - $160k</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+
+                <!-- Marketing Jobs -->
+                <div class="job-card reveal" data-category="marketing">
+                    <div class="job-info">
+                        <h3>Growth Marketing Manager</h3>
+                        <div style="margin-bottom: 0.75rem;">
+                            <span class="job-tag">Marketing</span>
+                        </div>
+                        <div class="job-meta">
+                            <span>🌎 Remote</span>
+                            <span>💼 Full-time</span>
+                            <span>💰 $100k - $140k</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section class="section-padding" style="background: var(--bg-dark-secondary);" id="culture">
+        <div class="container">
+            <div class="culture-grid">
+                <div class="culture-image reveal-left">
+                    🏢
+                </div>
+                <div class="culture-content reveal-right">
+                    <span class="section-tag">Our Culture</span>
+                    <h3>Building the Future, Together</h3>
+                    <p>At CyberLearn, we believe that the best work happens when passionate people are empowered to do their best. Our culture is built on trust, transparency, and a shared mission to democratize education.</p>
+                    <p>We're a diverse team of educators, engineers, designers, and dreamers united by the belief that technology can transform lives. Every decision we make is guided by our commitment to our learners and our values.</p>
+                    
+                    <ul class="values-list">
+                        <li>Learner obsession in everything we do</li>
+                        <li>Embrace bold ideas and take smart risks</li>
+                        <li>Default to transparency and open communication</li>
+                        <li>Grow together through continuous learning</li>
+                        <li>Impact over activity—focus on outcomes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hiring Process Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">What to Expect</span>
+                <h2 class="section-title">Our Hiring <span class="text-gradient">Process</span></h2>
+                <p class="section-subtitle">Simple, transparent, and designed to get to know each other.</p>
+            </div>
+
+            <div class="process-steps reveal">
+                <div class="process-step stagger-1">
+                    <div class="step-number">1</div>
+                    <h4>Apply</h4>
+                    <p>Submit your application with resume and portfolio</p>
+                </div>
+
+                <div class="process-step stagger-2">
+                    <div class="step-number">2</div>
+                    <h4>Screening</h4>
+                    <p>30-min video call with our recruiting team</p>
+                </div>
+
+                <div class="process-step stagger-3">
+                    <div class="step-number">3</div>
+                    <h4>Interviews</h4>
+                    <p>Meet the team and dive deep into your experience</p>
+                </div>
+
+                <div class="process-step stagger-4">
+                    <div class="step-number">4</div>
+                    <h4>Decision</h4>
+                    <p>Offer within 48 hours of final interview</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding" style="background: linear-gradient(135deg, var(--bg-dark-tertiary), var(--bg-dark-secondary));">
+        <div class="container">
+            <div class="reveal" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <span class="section-tag">Don't See a Fit?</span>
+                <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem);">We're Always Looking for <span class="text-gradient">Talent</span></h2>
+                <p class="section-subtitle" style="margin-bottom: 2rem;">Don't see a role that matches your skills? Send us your resume anyway—we're always excited to meet exceptional people.</p>
+                <div class="cta-group" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="window.location.href='contact.html'">Send Resume</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='contact.html'">Contact Recruiting</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">CYBER<span>LEARN</span></div>
+                    <p>Empowering the next generation of tech leaders with cutting-edge education.</p>
+                    <div class="footer-newsletter">
+                        <input type="email" placeholder="Enter your email">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="courses.html">Browse Courses</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 CyberLearn. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                    <a href="#">⚡</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+    <script>
+        // Job filtering functionality
+        const jobFilterBtns = document.querySelectorAll('.jobs-filter .filter-btn');
+        const jobCards = document.querySelectorAll('.job-card');
+        
+        jobFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                jobFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                // Filter cards
+                jobCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateX(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateX(-20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | CyberLearn</title>
+    <meta name="description" content="Learn about CyberLearn's mission to democratize cutting-edge technology education and empower the next generation of tech leaders.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">INITIALIZING...</p>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+            <a href="../../index.html" class="logo">CYBER<span>LEARN</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="../../index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="courses.html">Courses</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="community.html">Community</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <input type="text" class="search-bar" placeholder="Search modules...">
+                <button class="theme-toggle" title="Toggle Theme">☀️</button>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" style="min-height: 70vh; padding-top: 120px;">
+        <div class="hero-grid"></div>
+        
+        <div class="hero-content reveal-scale" style="max-width: 1000px;">
+            <span class="section-tag" style="margin-bottom: 1.5rem; display: inline-block;">Our Story</span>
+            <h1 class="hero-title" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+                Building the <span class="text-gradient">Future</span> of Education
+            </h1>
+            <p class="hero-sub" style="font-size: 1.1rem;">
+                Founded in 2023, CyberLearn emerged from a simple belief: cutting-edge technology education should be accessible to everyone, not just the privileged few.
+            </p>
+        </div>
+    </header>
+
+    <!-- Mission Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div class="reveal-left">
+                    <span class="section-tag">Our Mission</span>
+                    <h2 class="section-title" style="text-align: left; font-size: 2.5rem;">Democratizing <span class="text-gradient">Tech Education</span></h2>
+                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                        We believe that the skills shaping tomorrow's world—AI, blockchain, quantum computing, cybersecurity—should be within everyone's reach. Our platform breaks down barriers, offering world-class education at a fraction of traditional costs.
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                        Through immersive, project-based learning and a supportive global community, we're creating a new generation of tech leaders who will build the digital future.
+                    </p>
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <span style="font-family: var(--font-display); font-size: 2.5rem; color: var(--accent-cyan);">50K+</span>
+                            <p style="color: var(--text-muted);">Students Enrolled</p>
+                        </div>
+                        <div>
+                            <span style="font-family: var(--font-display); font-size: 2.5rem; color: var(--accent-magenta);">150+</span>
+                            <p style="color: var(--text-muted);">Countries Reached</p>
+                        </div>
+                        <div>
+                            <span style="font-family: var(--font-display); font-size: 2.5rem; color: var(--accent-green);">98%</span>
+                            <p style="color: var(--text-muted);">Satisfaction Rate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); padding: 3px; border-radius: var(--radius-lg);">
+                        <div style="background: var(--bg-dark); border-radius: var(--radius-lg); padding: 3rem; text-align: center;">
+                            <div style="font-size: 6rem; margin-bottom: 1rem;">🚀</div>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Our Vision</h3>
+                            <p style="color: var(--text-secondary); line-height: 1.6;">
+                                To become the world's most trusted platform for emerging technology education, empowering millions to shape the digital future.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section-padding" style="background: var(--bg-dark-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">What We Stand For</span>
+                <h2 class="section-title">Our Core <span class="text-gradient">Values</span></h2>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card reveal stagger-1">
+                    <div class="feature-icon">🔓</div>
+                    <h3>Accessibility First</h3>
+                    <p>Quality education shouldn't be a luxury. We price our courses fairly and offer scholarships to ensure everyone has a chance to learn.</p>
+                </div>
+
+                <div class="feature-card reveal stagger-2">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Innovation Driven</h3>
+                    <p>Technology evolves rapidly, and so do we. Our curriculum is continuously updated to reflect the latest industry trends and tools.</p>
+                </div>
+
+                <div class="feature-card reveal stagger-3">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Community Focused</h3>
+                    <p>Learning is better together. Our community-first approach ensures no learner ever feels alone on their journey.</p>
+                </div>
+
+                <div class="feature-card reveal stagger-4">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Results Oriented</h3>
+                    <p>We measure success by our students' achievements. Real projects, real skills, real career outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">The Minds Behind</span>
+                <h2 class="section-title">Meet Our <span class="text-gradient">Leadership</span></h2>
+                <p class="section-subtitle">Industry veterans passionate about transforming education.</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card reveal stagger-1">
+                    <div class="team-avatar">👨‍💼</div>
+                    <div class="team-info">
+                        <h3>Dr. Alex Chen</h3>
+                        <p>CEO & Founder</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Former Google AI Lead</p>
+                        <div class="social-links">
+                            <a href="#">𝕏</a>
+                            <a href="#">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card reveal stagger-2">
+                    <div class="team-avatar">👩‍💻</div>
+                    <div class="team-info">
+                        <h3>Sarah Martinez</h3>
+                        <p>Chief Learning Officer</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">EdTech Pioneer</p>
+                        <div class="social-links">
+                            <a href="#">𝕏</a>
+                            <a href="#">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card reveal stagger-3">
+                    <div class="team-avatar">👨‍🔬</div>
+                    <div class="team-info">
+                        <h3>Prof. James Wright</h3>
+                        <p>Head of Quantum Research</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">MIT Quantum Lab</p>
+                        <div class="social-links">
+                            <a href="#">𝕏</a>
+                            <a href="#">in</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card reveal stagger-4">
+                    <div class="team-avatar">👩‍🔒</div>
+                    <div class="team-info">
+                        <h3>Elena Kowalski</h3>
+                        <p>Chief Security Officer</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Ex-NSA Cybersecurity</p>
+                        <div class="social-links">
+                            <a href="#">𝕏</a>
+                            <a href="#">in</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section-padding" style="background: var(--bg-dark-secondary);">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Our Journey</span>
+                <h2 class="section-title">CyberLearn <span class="text-gradient">Timeline</span></h2>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; position: relative;">
+                <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-magenta)); transform: translateX(-50%);"></div>
+                
+                <div class="reveal-left" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                    <div style="flex: 1; text-align: right; padding-right: 3rem;">
+                        <h3 style="color: var(--accent-cyan); font-size: 1.2rem; margin-bottom: 0.5rem;">2023</h3>
+                        <h4 style="margin-bottom: 0.5rem;">The Beginning</h4>
+                        <p style="color: var(--text-secondary);">CyberLearn founded with a mission to democratize AI education.</p>
+                    </div>
+                    <div style="width: 20px; height: 20px; background: var(--accent-cyan); border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 20px var(--accent-cyan);"></div>
+                    <div style="flex: 1; padding-left: 3rem;"></div>
+                </div>
+
+                <div class="reveal-right" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                    <div style="flex: 1; padding-right: 3rem;"></div>
+                    <div style="width: 20px; height: 20px; background: var(--accent-magenta); border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 20px var(--accent-magenta);"></div>
+                    <div style="flex: 1; padding-left: 3rem;">
+                        <h3 style="color: var(--accent-magenta); font-size: 1.2rem; margin-bottom: 0.5rem;">2024</h3>
+                        <h4 style="margin-bottom: 0.5rem;">Rapid Growth</h4>
+                        <p style="color: var(--text-secondary);">Reached 25,000 students and launched blockchain curriculum.</p>
+                    </div>
+                </div>
+
+                <div class="reveal-left" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                    <div style="flex: 1; text-align: right; padding-right: 3rem;">
+                        <h3 style="color: var(--accent-purple); font-size: 1.2rem; margin-bottom: 0.5rem;">2025</h3>
+                        <h4 style="margin-bottom: 0.5rem;">Global Expansion</h4>
+                        <p style="color: var(--text-secondary);">Expanded to 150+ countries, added quantum computing courses.</p>
+                    </div>
+                    <div style="width: 20px; height: 20px; background: var(--accent-purple); border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 20px var(--accent-purple);"></div>
+                    <div style="flex: 1; padding-left: 3rem;"></div>
+                </div>
+
+                <div class="reveal-right" style="display: flex; align-items: center; position: relative;">
+                    <div style="flex: 1; padding-right: 3rem;"></div>
+                    <div style="width: 20px; height: 20px; background: var(--accent-green); border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 20px var(--accent-green);"></div>
+                    <div style="flex: 1; padding-left: 3rem;">
+                        <h3 style="color: var(--accent-green); font-size: 1.2rem; margin-bottom: 0.5rem;">2026</h3>
+                        <h4 style="margin-bottom: 0.5rem;">Platform 2.0</h4>
+                        <p style="color: var(--text-secondary);">Launched redesigned platform with AI-powered learning paths.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Trusted By</span>
+                <h2 class="section-title">Industry <span class="text-gradient">Partners</span></h2>
+            </div>
+
+            <div style="display: flex; justify-content: center; align-items: center; gap: 4rem; flex-wrap: wrap; opacity: 0.6;">
+                <div class="reveal stagger-1" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-secondary);">GOOGLE</div>
+                <div class="reveal stagger-2" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-secondary);">MICROSOFT</div>
+                <div class="reveal stagger-3" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-secondary);">AMAZON</div>
+                <div class="reveal stagger-4" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-secondary);">IBM</div>
+                <div class="reveal stagger-5" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-secondary);">NVIDIA</div>
+                <div class="reveal stagger-6" style="font-family: var(--font-display); font-size: 1.5rem; color: var(--text-secondary);">META</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding" style="background: linear-gradient(135deg, var(--bg-dark-tertiary), var(--bg-dark-secondary));">
+        <div class="container">
+            <div class="reveal" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <span class="section-tag">Join The Mission</span>
+                <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem);">Be Part of the <span class="text-gradient">Revolution</span></h2>
+                <p class="section-subtitle" style="margin-bottom: 2rem;">Whether you're a learner, instructor, or partner—there's a place for you in our community.</p>
+                <div class="cta-group" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="window.location.href='courses.html'">Start Learning</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='careers.html'">Join Our Team</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">CYBER<span>LEARN</span></div>
+                    <p>Empowering the next generation of tech leaders with cutting-edge education and immersive learning experiences.</p>
+                    <div class="footer-newsletter">
+                        <input type="email" placeholder="Enter your email">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="courses.html">Browse Courses</a></li>
+                        <li><a href="dashboard.html">Learning Dashboard</a></li>
+                        <li><a href="community.html">Community</a></li>
+                        <li><a href="#">Mentorship</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 CyberLearn. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="LinkedIn">in</a>
+                    <a href="#" title="GitHub">⚡</a>
+                    <a href="#" title="Discord">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CyberLearn</title>
+    <meta name="description" content="Track your learning progress, view achievements, and manage your courses with the CyberLearn dashboard.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--accent-cyan);
+        }
+        
+        .main-content {
+            padding-bottom: 2rem;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+        
+        .stat-card .value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header-flex h2 {
+            font-size: 1.3rem;
+        }
+        
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+        
+        .progress-item:hover {
+            background: var(--bg-dark-tertiary);
+        }
+        
+        .progress-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .progress-info {
+            flex: 1;
+        }
+        
+        .progress-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .progress-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        .progress-bar-container {
+            width: 150px;
+        }
+        
+        .progress-bar-container .percentage {
+            text-align: right;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .mini-progress-bar {
+            height: 6px;
+            background: var(--bg-dark-tertiary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .mini-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .achievement-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+        
+        .achievement-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .achievement-item.unlocked {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+        }
+        
+        .achievement-item.locked {
+            opacity: 0.5;
+        }
+        
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-name {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-left: 3px solid var(--accent-cyan);
+            background: var(--bg-dark);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+        
+        .activity-time {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            min-width: 80px;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-content p {
+            color: var(--text-secondary);
+        }
+        
+        .activity-content strong {
+            color: var(--text-primary);
+        }
+        
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .leaderboard-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .leaderboard-table tr:hover {
+            background: var(--bg-dark);
+        }
+        
+        .rank {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+        }
+        
+        .rank.gold { color: #ffd700; }
+        .rank.silver { color: #c0c0c0; }
+        .rank.bronze { color: #cd7f32; }
+        
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 968px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">LOADING DASHBOARD...</p>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container" style="display: flex; width: 100%; justify-content: space-between; align-items: center;">
+            <a href="../../index.html" class="logo">CYBER<span>LEARN</span></a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="../../index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="courses.html">Courses</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="community.html">Community</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Toggle Theme">☀️</button>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Sidebar -->
+            <aside class="sidebar reveal-left">
+                <div style="text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">👤</div>
+                    <h3 style="font-size: 1.1rem;">Alex Johnson</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Pro Member</p>
+                </div>
+                
+                <ul class="sidebar-menu">
+                    <li><a href="#overview" class="active">📊 Overview</a></li>
+                    <li><a href="#courses">📚 My Courses</a></li>
+                    <li><a href="#achievements">🏆 Achievements</a></li>
+                    <li><a href="#activity">📈 Activity</a></li>
+                    <li><a href="#leaderboard">🥇 Leaderboard</a></li>
+                    <li><a href="#settings">⚙️ Settings</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="dashboard-header reveal">
+                    <h1>Welcome back, <span class="text-gradient">Alex!</span></h1>
+                    <p style="color: var(--text-secondary);">Here's your learning progress today.</p>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="stats-row reveal">
+                    <div class="stat-card stagger-1">
+                        <div class="value">12</div>
+                        <div class="label">Courses Enrolled</div>
+                    </div>
+                    <div class="stat-card stagger-2">
+                        <div class="value">156</div>
+                        <div class="label">Hours Learned</div>
+                    </div>
+                    <div class="stat-card stagger-3">
+                        <div class="value">23</div>
+                        <div class="label">Certificates</div>
+                    </div>
+                    <div class="stat-card stagger-4">
+                        <div class="value">8.4K</div>
+                        <div class="label">XP Points</div>
+                    </div>
+                </div>
+
+                <!-- In Progress Section -->
+                <div class="dashboard-section reveal" id="courses">
+                    <div class="section-header-flex">
+                        <h2>📚 Continue Learning</h2>
+                        <a href="courses.html" style="color: var(--accent-cyan); text-decoration: none;">View All →</a>
+                    </div>
+                    
+                    <div class="progress-list">
+                        <div class="progress-item">
+                            <div class="progress-icon">🧠</div>
+                            <div class="progress-info">
+                                <h4>Deep Learning Mastery</h4>
+                                <p>Module 5: Convolutional Neural Networks</p>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="percentage">75%</div>
+                                <div class="mini-progress-bar">
+                                    <div class="mini-progress-fill" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-icon" style="background: linear-gradient(135deg, var(--accent-magenta), var(--accent-orange));">🔗</div>
+                            <div class="progress-info">
+                                <h4>Smart Contract Development</h4>
+                                <p>Module 3: Solidity Advanced Patterns</p>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="percentage">45%</div>
+                                <div class="mini-progress-bar">
+                                    <div class="mini-progress-fill" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-item">
+                            <div class="progress-icon" style="background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));">🛡️</div>
+                            <div class="progress-info">
+                                <h4>Ethical Hacking Bootcamp</h4>
+                                <p>Module 2: Network Penetration Testing</p>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="percentage">30%</div>
+                                <div class="mini-progress-bar">
+                                    <div class="mini-progress-fill" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div class="dashboard-section reveal" id="achievements">
+                    <div class="section-header-flex">
+                        <h2>🏆 Recent Achievements</h2>
+                        <a href="#" style="color: var(--accent-cyan); text-decoration: none;">View All →</a>
+                    </div>
+                    
+                    <div class="achievements-grid">
+                        <div class="achievement-item unlocked">
+                            <div class="achievement-icon">🔥</div>
+                            <div class="achievement-name">7-Day Streak</div>
+                        </div>
+                        <div class="achievement-item unlocked">
+                            <div class="achievement-icon">🎯</div>
+                            <div class="achievement-name">First Course</div>
+                        </div>
+                        <div class="achievement-item unlocked">
+                            <div class="achievement-icon">💯</div>
+                            <div class="achievement-name">Perfect Score</div>
+                        </div>
+                        <div class="achievement-item unlocked">
+                            <div class="achievement-icon">⭐</div>
+                            <div class="achievement-name">Top Student</div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <div class="achievement-icon">🔒</div>
+                            <div class="achievement-name">Centurion</div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <div class="achievement-icon">🔒</div>
+                            <div class="achievement-name">Master</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Section -->
+                <div class="dashboard-section reveal" id="activity">
+                    <div class="section-header-flex">
+                        <h2>📈 Recent Activity</h2>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">2h ago</span>
+                            <div class="activity-content">
+                                <p>Completed <strong>Module 4</strong> in <strong>Deep Learning Mastery</strong></p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">5h ago</span>
+                            <div class="activity-content">
+                                <p>Earned <strong>500 XP</strong> for daily learning streak</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">Yesterday</span>
+                            <div class="activity-content">
+                                <p>Submitted <strong>Project: Neural Style Transfer</strong></p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">2 days ago</span>
+                            <div class="activity-content">
+                                <p>Unlocked <strong>7-Day Streak</strong> achievement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Section -->
+                <div class="dashboard-section reveal" id="leaderboard">
+                    <div class="section-header-flex">
+                        <h2>🥇 This Week's Leaders</h2>
+                        <a href="#" style="color: var(--accent-cyan); text-decoration: none;">View Full →</a>
+                    </div>
+                    
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Learner</th>
+                                <th>Courses</th>
+                                <th>XP</th>
+                                <th>Streak</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rank gold">🥇 1</td>
+                                <td class="user-cell">
+                                    <div class="user-avatar">MJ</div>
+                                    <span>Maria Garcia</span>
+                                </td>
+                                <td>28</td>
+                                <td>12.5K</td>
+                                <td>45 days 🔥</td>
+                            </tr>
+                            <tr>
+                                <td class="rank silver">🥈 2</td>
+                                <td class="user-cell">
+                                    <div class="user-avatar">CW</div>
+                                    <span>Chris Wong</span>
+                                </td>
+                                <td>25</td>
+                                <td>11.2K</td>
+                                <td>32 days 🔥</td>
+                            </tr>
+                            <tr>
+                                <td class="rank bronze">🥉 3</td>
+                                <td class="user-cell">
+                                    <div class="user-avatar">AP</div>
+                                    <span>Alex Johnson</span>
+                                </td>
+                                <td>23</td>
+                                <td>8.4K</td>
+                                <td>28 days 🔥</td>
+                            </tr>
+                            <tr>
+                                <td class="rank">4</td>
+                                <td class="user-cell">
+                                    <div class="user-avatar">SL</div>
+                                    <span>Sarah Lee</span>
+                                </td>
+                                <td>21</td>
+                                <td>7.8K</td>
+                                <td>21 days 🔥</td>
+                            </tr>
+                            <tr>
+                                <td class="rank">5</td>
+                                <td class="user-cell">
+                                    <div class="user-avatar">DK</div>
+                                    <span>David Kim</span>
+                                </td>
+                                <td>19</td>
+                                <td>7.1K</td>
+                                <td>18 days 🔥</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 2rem;">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 1rem;">
+                <p>&copy; 2026 CyberLearn. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                    <a href="#">⚡</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+</body>
+</html>
