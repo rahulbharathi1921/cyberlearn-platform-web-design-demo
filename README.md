@@ -262,14 +262,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Contact
 
 For questions or support:
-- Email: hello@cyberlearn.io
-- Website: [www.cyberlearn.io](https://www.cyberlearn.io)
-- Twitter: [@CyberLearn](https://twitter.com/cyberlearn)
+- Email: mailtorahulbharathi@gmail.com 
 
----
-
-<p align="center">
-  <strong>Built with 💙 by the CyberLearn Team</strong>
-  <br>
-  <em>Empowering the architects of tomorrow</em>
-</p>
